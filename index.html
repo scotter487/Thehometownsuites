@@ -9,6 +9,36 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+  .slider-container {
+    position: relative;
+    max-width: 800px;
+    margin: auto;
+    overflow: hidden;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+  }
+  .slide img {
+    width: 100%;
+    vertical-align: middle;
+  }
+  .prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    user-select: none;
+  }
+  .next { right: 0; }
+</style>
 </head>
 <body>
 
@@ -295,6 +325,35 @@
           />
           <figcaption>Parks &amp; trails just minutes from Front Street</figcaption>
         </figure>
+      </div>
+      <div>
+        <div class="slider-container">
+  <div class="slide"><img src="images/gallery/20250117-AR509816-Edit-2.jpg" alt="Photo 1"></div>
+  <div class="slide"><img src="images/gallery/20260616-AR509183-SOC.jpg" alt="Photo 2"></div>
+  <div class="slide"><img src="images/gallery/20260616-AR509181-SOC.jpg" alt="Photo 3"></div>
+
+  <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+  <button class="next" onclick="changeSlide(1)">&#10095;</button>
+</div>
+
+<script>
+  let slideIndex = 0;
+  showSlides(slideIndex);
+
+  function changeSlide(n) {
+    showSlides(slideIndex += n);
+  }
+
+  function showSlides(n) {
+    let slides = document.getElementsByClassName("slide");
+    if (n >= slides.length) { slideIndex = 0; }
+    if (n < 0) { slideIndex = slides.length - 1; }
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";
+    }
+    slides[slideIndex].style.display = "block";
+  }
+</script>
       </div>
 
       <p class="neighborhood__credit">Photos courtesy of Media, PA</p>
