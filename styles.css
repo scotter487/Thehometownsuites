@@ -795,15 +795,17 @@ body {
 }
 
 .location__map {
-  background: var(--primary-ghost);
   border-radius: var(--radius);
   border: 1px solid var(--border);
   overflow: hidden;
   height: 400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   box-shadow: var(--shadow);
+}
+
+.location__map-btn {
+  display: block;
+  margin-top: 16px;
+  text-align: center;
 }
 
 .map__placeholder {

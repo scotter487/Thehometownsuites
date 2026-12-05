@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="styles.css" />
   <style>
   .slider-container {
@@ -268,14 +270,8 @@
           </ul>
         </div>
         <div class="location__map-wrap">
-          <div class="location__map">
-            <div class="map__placeholder">
-              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <p>200 Front Street</p>
-              <p>Media, PA 19063</p>
-              <a href="https://maps.google.com/?q=200+Front+Street+Media+PA+19063" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Open in Maps</a>
-            </div>
-          </div>
+          <div class="location__map" id="map"></div>
+          <a href="https://maps.google.com/?q=200+W+Front+Street+Media+PA+19063" target="_blank" rel="noopener noreferrer" class="btn btn--outline location__map-btn">Open in Google Maps</a>
         </div>
       </div>
     </div>
@@ -546,6 +542,24 @@
       el.classList.add('fade-in');
       observer.observe(el);
     });
+  </script>
+  <script>
+    // Leaflet map — 200 W Front St, Media PA — zoom 16 ≈ 5-block radius
+    const map = L.map('map', { scrollWheelZoom: false }).setView([39.9170, -75.3879], 16);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
+    }).addTo(map);
+    const icon = L.divIcon({
+      className: '',
+      html: '<div style="background:#1C3345;width:14px;height:14px;border-radius:50%;border:3px solid #C9A96E;box-shadow:0 2px 6px rgba(0,0,0,.4)"></div>',
+      iconSize: [14, 14],
+      iconAnchor: [7, 7]
+    });
+    L.marker([39.9170, -75.3879], { icon })
+      .addTo(map)
+      .bindPopup('<strong>The Hometown Suites</strong><br>200 W Front Street<br>Media, PA 19063')
+      .openPopup();
   </script>
 </body>
 </html>
