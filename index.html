@@ -409,7 +409,7 @@
         <span class="section-label section-label--light">Stay Connected</span>
         <h2 class="section-title section-title--light">Be the First to Know</h2>
         <p class="contact__desc">The Hometown Suites opens winter 2026. Join the waitlist and we'll reach out when bookings open.</p>
-        <form class="contact__form" action="#" method="post" onsubmit="handleSubmit(event)">
+        <form class="contact__form" action="https://formspree.io/f/mgorzjrg" method="post" onsubmit="handleSubmit(event)">
           <div class="form__row">
             <div class="form__group">
               <label for="name">Your Name</label>
@@ -473,10 +473,31 @@
     });
 
     // Waitlist form
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
       e.preventDefault();
-      document.querySelector('.contact__form').style.display = 'none';
-      document.getElementById('successMsg').style.display = 'flex';
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          document.getElementById('successMsg').style.display = 'flex';
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Join the Waitlist';
+          alert('Something went wrong. Please try again.');
+        }
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'Join the Waitlist';
+        alert('Something went wrong. Please check your connection and try again.');
+      }
     }
 
     // Gallery lightbox
