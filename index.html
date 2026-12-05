@@ -182,28 +182,36 @@
       <div class="section-header">
         <span class="section-label">Interior Renderings</span>
         <h2 class="section-title">Inside the Suites</h2>
-        <p class="section-desc">Architectural renderings of the finished spaces — open living, chef's kitchen, carpeted bedrooms, and spa-inspired baths.</p>
+        <p class="section-desc">A look inside the finished suites — open living, chef's kitchen, carpeted bedrooms, and spa-inspired baths.</p>
       </div>
       <div class="gallery__grid">
-        <button class="gallery__item gallery__item--wide" onclick="openLightbox(0)" aria-label="Open kitchen and living area">
-          <img src="images/kitchen-living.jpg" alt="Open kitchen and living area with exposed beams and skylights" loading="lazy" />
-          <span class="gallery__caption">Open Kitchen &amp; Living</span>
+        <button class="gallery__item gallery__item--wide" onclick="openLightbox(0)" aria-label="Entryway">
+          <img src="images/gallery/entryway.jpg" alt="Entryway with console table, lamp, and view into kitchen" loading="lazy" />
+          <span class="gallery__caption">Entryway</span>
         </button>
-        <button class="gallery__item" onclick="openLightbox(1)" aria-label="Living area">
-          <img src="images/living-area.jpg" alt="Spacious living area with hardwood floors and exposed beams" loading="lazy" />
-          <span class="gallery__caption">Living Area</span>
+        <button class="gallery__item" onclick="openLightbox(1)" aria-label="Chef's Kitchen">
+          <img src="images/gallery/kitchen.jpg" alt="Chef's kitchen with large island and stainless appliances" loading="lazy" />
+          <span class="gallery__caption">Chef's Kitchen</span>
         </button>
-        <button class="gallery__item" onclick="openLightbox(2)" aria-label="Bedroom">
-          <img src="images/bedroom.jpg" alt="Bedroom with plush carpet and walk-in closet" loading="lazy" />
+        <button class="gallery__item" onclick="openLightbox(2)" aria-label="Living and Dining Area">
+          <img src="images/gallery/living-dining.jpg" alt="Spacious open living and dining area with hardwood floors" loading="lazy" />
+          <span class="gallery__caption">Living &amp; Dining</span>
+        </button>
+        <button class="gallery__item" onclick="openLightbox(3)" aria-label="Bedroom">
+          <img src="images/gallery/bedroom-2.jpg" alt="Bedroom with desk, seating area, and plush carpet" loading="lazy" />
           <span class="gallery__caption">Bedroom</span>
         </button>
-        <button class="gallery__item" onclick="openLightbox(3)" aria-label="Bathroom with skylight">
-          <img src="images/bathroom-skylight.jpg" alt="Bathroom with skylight and glass shower over tub" loading="lazy" />
-          <span class="gallery__caption">Bathroom with Skylight</span>
-        </button>
-        <button class="gallery__item" onclick="openLightbox(4)" aria-label="Bathroom with street view">
-          <img src="images/bathroom-window.jpg" alt="Bathroom with large window overlooking Front Street" loading="lazy" />
+        <button class="gallery__item" onclick="openLightbox(4)" aria-label="Bathroom">
+          <img src="images/gallery/bathroom-1.jpg" alt="Bathroom with tub, shower, and marble vanity" loading="lazy" />
           <span class="gallery__caption">Bathroom</span>
+        </button>
+        <button class="gallery__item" onclick="openLightbox(5)" aria-label="Primary Bedroom">
+          <img src="images/gallery/primary-bedroom.jpg" alt="Spacious primary bedroom with carpet and large windows" loading="lazy" />
+          <span class="gallery__caption">Primary Bedroom</span>
+        </button>
+        <button class="gallery__item" onclick="openLightbox(6)" aria-label="Primary Bath">
+          <img src="images/gallery/primary-bath.jpg" alt="Primary bathroom vanity with marble countertop and street view" loading="lazy" />
+          <span class="gallery__caption">Primary Bath</span>
         </button>
       </div>
     </div>
@@ -216,11 +224,13 @@
     <button class="lightbox__next" onclick="changeSlide(1, event)" aria-label="Next image">&#8250;</button>
     <div class="lightbox__stage">
       <div class="lightbox__track" id="lightboxTrack">
-        <img src="images/kitchen-living.jpg" alt="Open kitchen and living area" />
-        <img src="images/living-area.jpg" alt="Spacious living area" />
-        <img src="images/bedroom.jpg" alt="Bedroom with closet" />
-        <img src="images/bathroom-skylight.jpg" alt="Bathroom with skylight" />
-        <img src="images/bathroom-window.jpg" alt="Bathroom with street view" />
+        <img src="images/gallery/entryway.jpg" alt="Entryway" />
+        <img src="images/gallery/kitchen.jpg" alt="Chef's Kitchen" />
+        <img src="images/gallery/living-dining.jpg" alt="Living &amp; Dining" />
+        <img src="images/gallery/bedroom-2.jpg" alt="Bedroom" />
+        <img src="images/gallery/bathroom-1.jpg" alt="Bathroom" />
+        <img src="images/gallery/primary-bedroom.jpg" alt="Primary Bedroom" />
+        <img src="images/gallery/primary-bath.jpg" alt="Primary Bath" />
       </div>
     </div>
     <div class="lightbox__dots" id="lightboxDots"></div>
@@ -462,11 +472,13 @@
 
     // Gallery lightbox
     const galleryImages = [
-      { src: 'images/kitchen-living.jpg',    alt: 'Open Kitchen & Living' },
-      { src: 'images/living-area.jpg',       alt: 'Living Area' },
-      { src: 'images/bedroom.jpg',           alt: 'Bedroom' },
-      { src: 'images/bathroom-skylight.jpg', alt: 'Bathroom with Skylight' },
-      { src: 'images/bathroom-window.jpg',   alt: 'Bathroom' },
+      { src: 'images/gallery/entryway.jpg',        alt: 'Entryway' },
+      { src: 'images/gallery/kitchen.jpg',         alt: "Chef's Kitchen" },
+      { src: 'images/gallery/living-dining.jpg',   alt: 'Living & Dining' },
+      { src: 'images/gallery/bedroom-2.jpg',       alt: 'Bedroom' },
+      { src: 'images/gallery/bathroom-1.jpg',      alt: 'Bathroom' },
+      { src: 'images/gallery/primary-bedroom.jpg', alt: 'Primary Bedroom' },
+      { src: 'images/gallery/primary-bath.jpg',    alt: 'Primary Bath' },
     ];
     let currentSlide = 0;
 
