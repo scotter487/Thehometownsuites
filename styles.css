@@ -235,66 +235,69 @@ body {
   right: -150px;
 }
 
-/* Starburst badge */
-.starburst {
-  position: absolute;
-  top: 50%;
-  right: 48px;
-  transform: translateY(-50%);
-  z-index: 10;
-  width: 220px;
-  height: 220px;
-  background: var(--accent);
-  color: var(--primary-dark);
+/* Open House card */
+.hero__body {
   display: flex;
   align-items: center;
+  gap: 48px;
   justify-content: center;
-  clip-path: polygon(
-    50% 0%, 61% 15%, 79% 9%, 73% 27%,
-    93% 28%, 83% 44%, 100% 50%, 83% 56%,
-    93% 72%, 73% 73%, 79% 91%, 61% 85%,
-    50% 100%, 39% 85%, 21% 91%, 27% 73%,
-    7% 72%, 17% 56%, 0% 50%, 17% 44%,
-    7% 28%, 27% 27%, 21% 9%, 39% 15%
-  );
-  animation: starburst-spin 12s linear infinite;
+  flex-wrap: wrap;
 }
 
-@keyframes starburst-spin {
-  from { transform: translateY(-50%) rotate(0deg); }
-  to   { transform: translateY(-50%) rotate(360deg); }
+.hero__text {
+  text-align: left;
 }
 
-@keyframes starburst-counter {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(-360deg); }
-}
-
-.starburst__inner {
+.open-house-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  animation: starburst-counter 12s linear infinite;
-  gap: 2px;
+  background: rgba(201,169,110,.15);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  color: #fff;
+  text-decoration: none;
+  min-width: 200px;
+  transition: background 0.2s, transform 0.2s;
+  flex-shrink: 0;
 }
 
-.starburst__line1 {
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.open-house-card:hover {
+  background: rgba(201,169,110,.28);
+  transform: translateY(-2px);
 }
 
-.starburst__line2 {
-  font-size: 1.3rem;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.starburst__line3 {
-  font-size: 1.1rem;
+.open-house-card__label {
+  font-size: 0.7rem;
   font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.open-house-card__date {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.open-house-card__time {
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255,255,255,.8);
+  margin-bottom: 18px;
+}
+
+.open-house-card__cta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
 }
 
 .hero__overlay {
@@ -306,9 +309,9 @@ body {
 .hero__content {
   position: relative;
   z-index: 2;
-  text-align: center;
-  padding: 60px 24px 40px;
-  max-width: 720px;
+  padding: 60px 40px 40px;
+  max-width: 1000px;
+  width: 100%;
 }
 
 .hero__eyebrow {
