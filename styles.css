@@ -238,11 +238,12 @@ body {
 /* Starburst badge */
 .starburst {
   position: absolute;
-  top: 24px;
-  right: 32px;
+  top: 50%;
+  right: 48px;
+  transform: translateY(-50%);
   z-index: 10;
-  width: 110px;
-  height: 110px;
+  width: 220px;
+  height: 220px;
   background: var(--accent);
   color: var(--primary-dark);
   display: flex;
@@ -260,8 +261,13 @@ body {
 }
 
 @keyframes starburst-spin {
+  from { transform: translateY(-50%) rotate(0deg); }
+  to   { transform: translateY(-50%) rotate(360deg); }
+}
+
+@keyframes starburst-counter {
   from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  to   { transform: rotate(-360deg); }
 }
 
 .starburst__inner {
@@ -269,25 +275,25 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  animation: starburst-spin 12s linear infinite reverse;
-  gap: 1px;
+  animation: starburst-counter 12s linear infinite;
+  gap: 2px;
 }
 
 .starburst__line1 {
-  font-size: 0.6rem;
+  font-size: 1.1rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .starburst__line2 {
-  font-size: 0.72rem;
+  font-size: 1.3rem;
   font-weight: 800;
   line-height: 1.2;
 }
 
 .starburst__line3 {
-  font-size: 0.65rem;
+  font-size: 1.1rem;
   font-weight: 700;
 }
 
@@ -374,7 +380,7 @@ body {
 
 /* ── ABOUT ── */
 .about {
-  padding: 100px 0;
+  padding: 60px 0;
   background: var(--bg-alt);
 }
 
@@ -439,7 +445,7 @@ body {
 
 /* ── SUITES ── */
 .suites {
-  padding: 100px 0;
+  padding: 60px 0;
   background: var(--bg);
 }
 
@@ -596,7 +602,7 @@ body {
 
 /* ── GALLERY ── */
 .gallery {
-  padding: 100px 0;
+  padding: 60px 0;
   background: var(--primary-dark);
 }
 
@@ -786,7 +792,7 @@ body {
 
 /* ── LOCATION ── */
 .location {
-  padding: 100px 0;
+  padding: 60px 0;
   background: var(--bg-alt);
 }
 
@@ -890,7 +896,7 @@ body {
 
 /* ── NEIGHBORHOOD ── */
 .neighborhood {
-  padding: 100px 0;
+  padding: 60px 0;
   background: var(--bg-alt);
 }
 
@@ -990,7 +996,7 @@ body {
 
 /* ── CONTACT ── */
 .contact {
-  padding: 100px 0;
+  padding: 60px 0;
   background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-mid) 100%);
   position: relative;
   overflow: hidden;
