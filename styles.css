@@ -235,6 +235,62 @@ body {
   right: -150px;
 }
 
+/* Starburst badge */
+.starburst {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  z-index: 10;
+  width: 110px;
+  height: 110px;
+  background: var(--accent);
+  color: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(
+    50% 0%, 61% 15%, 79% 9%, 73% 27%,
+    93% 28%, 83% 44%, 100% 50%, 83% 56%,
+    93% 72%, 73% 73%, 79% 91%, 61% 85%,
+    50% 100%, 39% 85%, 21% 91%, 27% 73%,
+    7% 72%, 17% 56%, 0% 50%, 17% 44%,
+    7% 28%, 27% 27%, 21% 9%, 39% 15%
+  );
+  animation: starburst-spin 12s linear infinite;
+}
+
+@keyframes starburst-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.starburst__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: starburst-spin 12s linear infinite reverse;
+  gap: 1px;
+}
+
+.starburst__line1 {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.starburst__line2 {
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.starburst__line3 {
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
 .hero__overlay {
   position: absolute;
   inset: 0;
