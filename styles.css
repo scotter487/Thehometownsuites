@@ -615,7 +615,6 @@ body {
 .gallery__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: auto auto;
   gap: 10px;
 }
 
@@ -632,9 +631,9 @@ body {
   outline: none;
 }
 
-.gallery__item--wide {
-  grid-column: span 2;
-  aspect-ratio: 16 / 9;
+.gallery__item--feature {
+  grid-column: 1 / -1;
+  aspect-ratio: 21 / 9;
 }
 
 .gallery__item img {
@@ -1194,7 +1193,7 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 
-  .gallery__item--wide {
+  .gallery__item--feature {
     grid-column: 1 / -1;
     aspect-ratio: 16 / 9;
   }
@@ -1262,7 +1261,7 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .gallery__item--wide {
+  .gallery__item--feature {
     grid-column: 1;
     aspect-ratio: 4 / 3;
   }

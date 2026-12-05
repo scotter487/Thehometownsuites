@@ -194,13 +194,10 @@
         <p class="section-desc">A look inside the finished suites — open living, chef's kitchen, carpeted bedrooms, and spa-inspired baths.</p>
       </div>
       <div class="gallery__grid">
-        <button class="gallery__item gallery__item--wide" onclick="openLightbox(0)" aria-label="Entryway">
+        <!-- Top row: 3 small images -->
+        <button class="gallery__item" onclick="openLightbox(0)" aria-label="Entryway">
           <img src="images/gallery/entryway.jpg" alt="Entryway with console table, lamp, and view into kitchen" loading="lazy" />
           <span class="gallery__caption">Entryway</span>
-        </button>
-        <button class="gallery__item" onclick="openLightbox(1)" aria-label="Chef's Kitchen">
-          <img src="images/gallery/kitchen.jpg" alt="Chef's kitchen with large island and stainless appliances" loading="lazy" />
-          <span class="gallery__caption">Chef's Kitchen</span>
         </button>
         <button class="gallery__item" onclick="openLightbox(2)" aria-label="Living and Dining Area">
           <img src="images/gallery/living-dining.jpg" alt="Spacious open living and dining area with hardwood floors" loading="lazy" />
@@ -210,6 +207,12 @@
           <img src="images/gallery/bedroom-2.jpg" alt="Bedroom with desk, seating area, and plush carpet" loading="lazy" />
           <span class="gallery__caption">Bedroom</span>
         </button>
+        <!-- Feature: full-width kitchen -->
+        <button class="gallery__item gallery__item--feature" onclick="openLightbox(1)" aria-label="Chef's Kitchen">
+          <img src="images/gallery/kitchen.jpg" alt="Chef's kitchen with large island and stainless appliances" loading="lazy" />
+          <span class="gallery__caption">Chef's Kitchen</span>
+        </button>
+        <!-- Bottom row: 3 small images -->
         <button class="gallery__item" onclick="openLightbox(4)" aria-label="Bathroom">
           <img src="images/gallery/bathroom-1.jpg" alt="Bathroom with tub, shower, and marble vanity" loading="lazy" />
           <span class="gallery__caption">Bathroom</span>
